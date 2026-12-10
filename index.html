@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="Rozwój na Luzie — edukacyjna gra o motywacji, relacjach, wizerunku, kompetencjach i szukaniu wsparcia.">
+<title>Rozwój na Luzie — gra o małych krokach</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--panel2:#f8f9fd;--text:#20283a;--muted:#69748a;--line:#e6eaf2;--primary:#6658e8;--primary2:#887cf4;--mint:#dff7ed;--mintText:#176b4e;--yellow:#fff1cc;--yellowText:#875b08;--pink:#ffe2eb;--pinkText:#99435d;--blue:#e4edff;--shadow:0 12px 35px rgba(27,39,71,.07);--radius:20px}
+[data-theme="dark"]{--bg:#101827;--panel:#192437;--panel2:#202e44;--text:#eef2fb;--muted:#a9b5c8;--line:#2c3a50;--primary:#a69cff;--primary2:#8275ef;--mint:#173d35;--mintText:#9ce7c9;--yellow:#44391f;--yellowText:#ffda8d;--pink:#442a39;--pinkText:#ffb5ce;--blue:#243653;--shadow:0 12px 35px rgba(0,0,0,.2)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;transition:background .2s,color .2s}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:var(--primary);text-decoration:none}a:hover{text-decoration:underline}.shell{max-width:1480px;margin:auto;min-height:100vh;display:grid;grid-template-columns:255px 1fr}.sidebar{background:var(--panel);border-right:1px solid var(--line);padding:26px 18px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;z-index:5}.brand{display:flex;align-items:center;gap:12px;padding:0 10px 24px}.brandmark{width:43px;height:43px;border-radius:15px;background:linear-gradient(135deg,#7769f4,#29bd91);display:grid;place-items:center;color:#fff;font-size:23px;box-shadow:0 8px 18px #6658e833}.brand strong{display:block;font-size:16px;letter-spacing:-.3px}.brand small{color:var(--muted);font-size:11px}.nav-label{font-size:10px;text-transform:uppercase;letter-spacing:1.3px;color:var(--muted);padding:15px 11px 8px;font-weight:800}.nav{display:grid;gap:5px}.nav button{background:transparent;border:0;color:var(--muted);text-align:left;padding:11px 12px;border-radius:12px;display:flex;align-items:center;gap:12px;font-weight:650;transition:.18s}.nav button:hover,.nav button.active{background:var(--blue);color:var(--text)}.nav button.active{box-shadow:inset 3px 0 var(--primary)}.nav .ico{width:22px;text-align:center;font-size:18px}.side-bottom{margin-top:auto;border-top:1px solid var(--line);padding:17px 10px 0;color:var(--muted);font-size:12px}.side-bottom a{font-weight:700}.main{min-width:0;padding:24px clamp(18px,3.4vw,48px) 55px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:26px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;font-weight:800;color:var(--primary)}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(28px,4vw,42px);line-height:1.12;letter-spacing:-1.4px;margin:6px 0 10px}h2{font-size:24px;letter-spacing:-.6px;margin-bottom:7px}h3{font-size:17px;letter-spacing:-.2px;margin-bottom:7px}.muted{color:var(--muted)}.tiny{font-size:12px}.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.icon-btn,.soft-btn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:12px;padding:9px 12px;font-weight:700}.icon-btn{width:42px;height:42px;padding:0;font-size:18px}.soft-btn:hover,.icon-btn:hover{border-color:var(--primary)}.primary-btn{border:0;background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;padding:11px 17px;border-radius:12px;font-weight:800;box-shadow:0 7px 17px #6658e833}.primary-btn:hover{filter:brightness(1.05);transform:translateY(-1px)}.ghost-btn{border:1px solid var(--line);color:var(--text);background:var(--panel);padding:10px 14px;border-radius:12px;font-weight:700}.page{display:none;animation:fade .22s ease}.page.active{display:block}@keyframes fade{from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:none}}.hero{background:linear-gradient(115deg,#5149c8 0%,#7569e8 52%,#39b996 130%);color:white;border-radius:25px;padding:clamp(24px,4vw,40px);position:relative;overflow:hidden;box-shadow:var(--shadow);margin-bottom:20px}.hero:after{content:"✦";position:absolute;right:9%;top:-39px;font-size:180px;opacity:.13;transform:rotate(12deg)}.hero .eyebrow{color:#d9d5ff}.hero h1{max-width:670px}.hero p{max-width:650px;color:#eeedff;margin-bottom:20px}.hero .primary-btn{background:white;color:#554cc7;box-shadow:none}.hero-meta{display:flex;gap:17px;flex-wrap:wrap;font-size:12px;color:#eeedff}.grid{display:grid;gap:16px}.grid.two{grid-template-columns:1.35fr 1fr}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:21px;box-shadow:var(--shadow);min-width:0}.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}.card-head p{margin:0;color:var(--muted);font-size:13px}.pill{display:inline-flex;align-items:center;gap:5px;border-radius:99px;padding:5px 10px;font-size:11px;font-weight:800;background:var(--blue);color:var(--text)}.pill.green{background:var(--mint);color:var(--mintText)}.pill.yellow{background:var(--yellow);color:var(--yellowText)}.pill.pink{background:var(--pink);color:var(--pinkText)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}.stat{background:var(--panel2);border:1px solid var(--line);border-radius:15px;padding:13px}.stat strong{font-size:24px;display:block;letter-spacing:-.8px}.stat span{font-size:11px;color:var(--muted)}.progress{height:9px;border-radius:99px;background:var(--panel2);overflow:hidden;border:1px solid var(--line)}.progress>span{display:block;height:100%;width:0;background:linear-gradient(90deg,#6a5be9,#39b996);border-radius:99px;transition:width .3s}.quest{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.quest:last-child{border:0}.quest-check{width:25px;height:25px;border:2px solid var(--line);border-radius:8px;background:transparent;color:transparent;flex-shrink:0}.quest.done .quest-check{background:#2cb889;border-color:#2cb889;color:white}.quest.done .quest-title{text-decoration:line-through;color:var(--muted)}.quest-text{flex:1;min-width:0}.quest-title{font-weight:750}.quest-sub{font-size:11px;color:var(--muted)}.quest-xp{font-size:11px;color:var(--primary);font-weight:800}.section-title{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:25px 0 14px}.section-title p{margin:0;color:var(--muted);font-size:13px}.tile{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;min-height:158px}.tile .tile-icon{font-size:25px;margin-bottom:10px}.tile p{font-size:13px;color:var(--muted);margin-bottom:15px}.tile button{margin-top:auto;align-self:flex-start}.callout{border-radius:16px;background:var(--yellow);color:var(--yellowText);padding:14px 16px;font-size:13px}.callout strong{display:block;margin-bottom:3px}.field{display:grid;gap:6px;margin-bottom:13px}.field label{font-size:12px;font-weight:800;color:var(--muted)}.field input,.field select,.field textarea,.search-input{width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:11px 13px;outline:none}.field input:focus,.field textarea:focus,.field select:focus,.search-input:focus{border-color:var(--primary);box-shadow:0 0 0 3px #7669ea22}.field textarea{min-height:88px;resize:vertical}.result-box{border:1px dashed var(--primary);background:var(--blue);border-radius:15px;padding:16px;white-space:pre-wrap;min-height:60px}.scenario-options{display:grid;gap:9px;margin:15px 0}.choice{width:100%;text-align:left;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:13px;padding:13px 15px;display:flex;gap:10px;align-items:flex-start}.choice:hover{border-color:var(--primary)}.choice:disabled{opacity:.7;cursor:default}.choice .letter{background:var(--blue);border-radius:8px;width:25px;height:25px;display:grid;place-items:center;font-size:12px;font-weight:900;flex-shrink:0}.feedback{margin-top:12px;padding:14px;border-radius:14px;background:var(--mint);color:var(--mintText);font-size:13px}.resource{display:flex;gap:12px;align-items:flex-start;padding:15px 0;border-bottom:1px solid var(--line)}.resource:last-child{border:0}.res-icon{width:40px;height:40px;border-radius:13px;background:var(--blue);display:grid;place-items:center;font-size:19px;flex-shrink:0}.resource p{color:var(--muted);font-size:12px;margin:4px 0 7px}.resource a{font-size:12px;font-weight:800}.resource .tag{font-size:10px;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.7px}.resource>div:last-child{min-width:0}.search-row{display:flex;gap:9px;margin:13px 0}.search-row .search-input{flex:1}.filter-chips{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.chip{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:99px;padding:7px 11px;font-size:11px;font-weight:800}.chip.active{background:var(--blue);color:var(--text);border-color:var(--primary)}.community-card{border:1px solid var(--line);background:var(--panel2);border-radius:15px;padding:14px;margin-top:10px}.community-card p{color:var(--muted);font-size:12px;margin:5px 0 8px}.community-card a{font-size:12px;font-weight:800}.quiz-question{font-size:20px;font-weight:850;letter-spacing:-.4px}.quiz-step{font-size:11px;color:var(--muted);font-weight:800}.quiz-answer{display:block;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:12px 14px;margin-top:9px}.quiz-answer:hover{border-color:var(--primary)}.mood-row{display:flex;gap:8px;flex-wrap:wrap}.mood{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:13px;padding:10px 13px;font-size:20px}.mood.selected{border-color:var(--primary);background:var(--blue)}.breath-step{background:var(--panel2);border-radius:16px;padding:22px;text-align:center;margin:15px 0}.breath-step strong{font-size:24px;display:block}.footer{border-top:1px solid var(--line);margin-top:34px;padding:18px 0;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.mobile-nav{display:none}.toast{position:fixed;bottom:22px;right:22px;background:#1f293d;color:#fff;padding:12px 16px;border-radius:12px;box-shadow:0 12px 30px #0003;z-index:20;opacity:0;transform:translateY(10px);pointer-events:none;transition:.25s;font-size:13px}.toast.show{opacity:1;transform:none}.hidden{display:none!important}.divider{height:1px;background:var(--line);margin:16px 0}.link-list{display:flex;gap:8px;flex-wrap:wrap}.link-list a{background:var(--panel2);border:1px solid var(--line);padding:8px 11px;border-radius:10px;font-size:12px;font-weight:750}.badge-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.author{font-weight:800}
+@media(max-width:980px){.shell{grid-template-columns:215px 1fr}.grid.two{grid-template-columns:1fr}.grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar{padding:21px 12px}}
+@media(max-width:700px){.shell{display:block}.sidebar{display:none}.main{padding:18px 15px 95px}.topbar{margin-bottom:18px}.topbar .eyebrow{display:none}.hero{border-radius:20px;padding:25px 21px}.hero:after{right:-2%;font-size:135px}.grid.three{grid-template-columns:1fr 1fr}.card{padding:17px}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--panel);border-top:1px solid var(--line);z-index:10;justify-content:space-around;padding:7px 4px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -8px 25px #18213a12}.mobile-nav button{border:0;background:transparent;color:var(--muted);font-size:10px;display:grid;justify-items:center;gap:2px;padding:5px 7px;border-radius:10px;min-width:48px}.mobile-nav button span{font-size:19px}.mobile-nav button.active{color:var(--primary);background:var(--blue)}.stats{gap:7px}.stat{padding:10px}.stat strong{font-size:21px}.section-title{align-items:flex-start;flex-direction:column}.footer{padding-bottom:20px}}
+@media(max-width:400px){.grid.three{grid-template-columns:1fr}.actions .soft-btn{padding:8px}.main{padding-left:12px;padding-right:12px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand"><div class="brandmark">✦</div><div><strong>Rozwój na Luzie</strong><small>gra o małych krokach</small></div></div>
+  <div class="nav-label">Twoja przestrzeń</div>
+  <nav class="nav" aria-label="Nawigacja główna">
+    <button class="active" data-page="home"><span class="ico">⌂</span>Start</button>
+    <button data-page="journey"><span class="ico">🧭</span>Wyzwania</button>
+    <button data-page="brand"><span class="ico">✨</span>Mój wizerunek</button>
+    <button data-page="talk"><span class="ico">💬</span>Rozmowy i relacje</button>
+    <button data-page="quiz"><span class="ico">🧩</span>Poznaj swoje mocne strony</button>
+  </nav>
+  <div class="nav-label">Wsparcie i rozwój</div>
+  <nav class="nav">
+    <button data-page="wellbeing"><span class="ico">🌿</span>Dobrostan i pomoc</button>
+    <button data-page="learning"><span class="ico">🎓</span>Kursy i dofinansowania</button>
+    <button data-page="community"><span class="ico">🤝</span>Grupy i społeczności</button>
+  </nav>
+  <div class="side-bottom">Małe kroki też są postępem.<br><br>Stworzone przez <a href="https://linktr.ee/kitadamian" target="_blank" rel="noopener">Damiana Kitę ↗</a></div>
+</aside>
+<main class="main">
+  <header class="topbar">
+    <div><div class="eyebrow" id="todayLabel">TWÓJ PLAN NA DZIŚ</div><div class="muted tiny">Twoje tempo. Twoje zasady. Bez porównywania się.</div></div>
+    <div class="actions">
+      <button class="icon-btn" id="musicBtn" aria-label="Włącz muzykę w tle" title="Muzyka w tle">♫</button>
+      <button class="icon-btn" id="soundBtn" aria-label="Włącz efekty dźwiękowe" title="Efekty dźwiękowe">🔔</button>
+      <button class="icon-btn" id="themeBtn" aria-label="Przełącz tryb ciemny" title="Tryb ciemny">☾</button>
+    </div>
+  </header>
+
+  <section class="page active" id="page-home">
+    <div class="hero">
+      <div class="eyebrow">Witaj w swojej przestrzeni rozwoju</div>
+      <h1>Nie musisz zmieniać całego życia. Zacznij od jednego dobrego kroku.</h1>
+      <p>Trenuj pewność siebie, buduj relacje, odkrywaj mocne strony i znajduj realne możliwości rozwoju. To nie wyścig — tutaj liczy się Twój postęp.</p>
+      <div class="actions"><button class="primary-btn" data-go="journey">Podejmij wyzwanie&nbsp; →</button><span class="hero-meta">✦ krótkie misje&nbsp;&nbsp; ✦ praktyczne ćwiczenia&nbsp;&nbsp; ✦ sprawdzone źródła</span></div>
+    </div>
+    <div class="grid two">
+      <div class="card">
+        <div class="card-head"><div><h2>Dzisiejsze małe kroki</h2><p>Wybierz to, co jest dziś dla Ciebie realne.</p></div><span class="pill green" id="dailyBadge">0/3 ukończone</span></div>
+        <div class="stats">
+          <div class="stat"><strong id="xpValue">0</strong><span>zdobyte punkty XP</span></div>
+          <div class="stat"><strong id="levelValue">1</strong><span>poziom rozwoju</span></div>
+          <div class="stat"><strong id="streakValue">0</strong><span>dni z małym krokiem</span></div>
+        </div>
+        <div class="progress"><span id="levelProgress"></span></div><div class="tiny muted" id="levelCaption" style="margin-top:7px">Zdobądź pierwsze punkty, aby rozwijać swój poziom.</div>
+        <div id="dailyTasks" style="margin-top:10px"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div><h2>Myśl na dziś</h2><p>Nie wszystko naraz.</p></div><span style="font-size:25px">🌱</span></div>
+        <p style="font-size:19px;font-weight:800;line-height:1.35;letter-spacing:-.3px">„Konsekwencja nie wymaga perfekcji. Wymaga powrotu do działania.”</p>
+        <p class="muted tiny">Zamiast pytać „czy zrobiłem/am wystarczająco dużo?”, zapytaj „jaki jest najmniejszy sensowny krok, który mogę zrobić teraz?”.</p>
+        <div class="divider"></div>
+        <h3>Twój mini-plan</h3>
+        <div class="field"><label for="intentInput">Dziś chcę zrobić jedną rzecz…</label><input id="intentInput" placeholder="np. wysłać jedną wiadomość z pytaniem o współpracę"></div>
+        <button class="primary-btn" id="saveIntent">Zapisz mój zamiar</button><div class="tiny muted" id="intentStatus" style="margin-top:8px"></div>
+      </div>
+    </div>
+    <div class="section-title"><div><h2>Wybierz swoją ścieżkę</h2><p>Każda zaczyna się od ciekawości.</p></div></div>
+    <div class="grid three">
+      <div class="tile"><div class="tile-icon">✨</div><h3>Autoprezentacja</h3><p>Opowiedz o sobie konkretnie, naturalnie i bez udawania.</p><button class="ghost-btn" data-go="brand">Stwórz swój opis →</button></div>
+      <div class="tile"><div class="tile-icon">💬</div><h3>Relacje i kontakty</h3><p>Ćwicz rozmowę o pracę, networking, granice i dialog.</p><button class="ghost-btn" data-go="talk">Trenuj rozmowy →</button></div>
+      <div class="tile"><div class="tile-icon">🎓</div><h3>Nowe kompetencje</h3><p>Odkryj bezpłatne kursy i możliwe formy finansowania.</p><button class="ghost-btn" data-go="learning">Znajdź kurs →</button></div>
+    </div>
+    <div class="callout" style="margin-top:17px"><strong>Ważne: dbanie o siebie to nie kolejny obowiązek.</strong> Możesz pominąć zadanie, odpocząć albo skorzystać ze wsparcia. Twoja wartość nie zależy od liczby punktów.</div>
+  </section>
+
+  <section class="page" id="page-journey">
+    <div class="eyebrow">MISJE I WYZWANIA</div><h1>Twoja droga rozwoju</h1><p class="muted">Zbieraj punkty za próbowanie, nie za bycie idealnym. Każde zadanie możesz dostosować do swoich możliwości.</p>
+    <div class="grid two" style="margin-top:18px">
+      <div class="card"><div class="card-head"><div><h2>Misja: mały krok</h2><p>Wybierz jeden scenariusz do przećwiczenia.</p></div><span class="pill">+20 XP</span></div>
+        <div class="scenario-options" id="missionList">
+          <button class="choice" data-mission="energy"><span class="letter">1</span><span><b>Odzyskaj trochę energii</b><br><span class="muted tiny">Czujesz przeciążenie i trudno Ci zacząć.</span></span></button>
+          <button class="choice" data-mission="contact"><span class="letter">2</span><span><b>Odezwij się do kogoś</b><br><span class="muted tiny">Chcesz odnowić kontakt lub poznać kogoś z branży.</span></span></button>
+          <button class="choice" data-mission="goal"><span class="letter">3</span><span><b>Rozbij cel na kroki</b><br><span class="muted tiny">Duży plan wydaje się przytłaczający.</span></span></button>
+        </div><div id="missionFeedback" aria-live="polite"></div>
+      </div>
+      <div class="card"><div class="card-head"><div><h2>Mapa kompetencji</h2><p>Obszary, które możesz rozwijać.</p></div><span style="font-size:25px">🗺️</span></div>
+        <div class="resource"><div class="res-icon">🎯</div><div><b>Sprawczość</b><p>Wyznaczanie małych, konkretnych celów i wracanie do nich.</p></div></div>
+        <div class="resource"><div class="res-icon">🗣️</div><div><b>Komunikacja</b><p>Aktywne słuchanie, zadawanie pytań i jasne wyrażanie potrzeb.</p></div></div>
+        <div class="resource"><div class="res-icon">🤝</div><div><b>Relacje</b><p>Budowanie zaufania, sieci kontaktów i zdrowych granic.</p></div></div>
+        <div class="resource"><div class="res-icon">🧠</div><div><b>Świadomość siebie</b><p>Rozpoznawanie mocnych stron, wartości i potrzeb.</p></div></div>
+      </div>
+    </div>
+    <div class="section-title"><div><h2>Plan na siedem dni</h2><p>Propozycje — nie lista obowiązków.</p></div></div>
+    <div class="grid three">
+      <div class="tile"><span class="pill green">Dzień 1–2</span><h3>Przyjrzyj się sobie</h3><p>Zapisz trzy rzeczy, które już umiesz, i jedną, której chcesz się nauczyć.</p></div>
+      <div class="tile"><span class="pill yellow">Dzień 3–4</span><h3>Zrób mały kontakt</h3><p>Napisz do znajomej osoby, mentora albo kogoś z interesującej Cię branży.</p></div>
+      <div class="tile"><span class="pill pink">Dzień 5–7</span><h3>Wykonaj jeden ruch</h3><p>Ukończ fragment kursu, popraw CV lub sprawdź dostępną formę wsparcia.</p></div>
+    </div>
+  </section>
+
+  <section class="page" id="page-brand">
+    <div class="eyebrow">WIZERUNEK I MARKA OSOBISTA</div><h1>Pokaż, kim jesteś — po swojemu.</h1><p class="muted">Autentyczny wizerunek to spójność między tym, co mówisz, co robisz i jak traktujesz ludzi. Nie musisz tworzyć fikcyjnej wersji siebie.</p>
+    <div class="grid two" style="margin-top:18px">
+      <div class="card"><h2>Kreator autoprezentacji</h2><p class="muted tiny">Uzupełnij kilka pól, a otrzymasz szkic opisu do profilu lub rozmowy.</p>
+        <div class="field"><label for="whoInput">Czym się zajmujesz lub w jakim kierunku zmierzasz?</label><input id="whoInput" placeholder="np. montażysta wideo, osoba szukająca pierwszej pracy"></div>
+        <div class="field"><label for="strengthInput">Twoja mocna strona</label><input id="strengthInput" placeholder="np. uważność na szczegóły, komunikatywność"></div>
+        <div class="field"><label for="proofInput">Przykład / dowód (projekt, doświadczenie, działanie)</label><input id="proofInput" placeholder="np. zmontowałem/am krótki materiał promocyjny"></div>
+        <div class="field"><label for="goalInput">Czego szukasz?</label><input id="goalInput" placeholder="np. współpracy, stażu, nowych projektów"></div>
+        <div class="field"><label for="toneInput">Ton wypowiedzi</label><select id="toneInput"><option value="naturalny">Naturalny i przyjazny</option><option value="profesjonalny">Profesjonalny</option><option value="kreatywny">Kreatywny i energiczny</option></select></div>
+        <button class="primary-btn" id="makePitch">Ułóż moją autoprezentację</button>
+      </div>
+      <div class="card"><div class="card-head"><div><h2>Twój szkic</h2><p>Edytuj go tak, aby brzmiał jak Ty.</p></div><span class="pill green">Twoje słowa</span></div>
+        <div class="result-box" id="pitchResult">Tutaj pojawi się propozycja krótkiej autoprezentacji po wypełnieniu pól.</div>
+        <div class="actions" style="margin-top:12px"><button class="ghost-btn" id="copyPitch">Kopiuj tekst</button><button class="soft-btn" id="clearPitch">Wyczyść</button></div>
+        <div class="divider"></div><h3>Mini-checklista profilu</h3>
+        <label class="quest"><input type="checkbox"> <span class="quest-text"><span class="quest-title">Zdjęcie jest aktualne i czytelne</span><br><span class="quest-sub">Nie musi być studyjne — ważna jest jakość i naturalność.</span></span></label>
+        <label class="quest"><input type="checkbox"> <span class="quest-text"><span class="quest-title">Opis mówi, co potrafię i czego szukam</span><br><span class="quest-sub">Konkrety są bardziej pomocne niż same przymiotniki.</span></span></label>
+        <label class="quest"><input type="checkbox"> <span class="quest-text"><span class="quest-title">Przykłady pracy są łatwe do znalezienia</span><br><span class="quest-sub">Portfolio, projekty, rekomendacje lub opis osiągnięć.</span></span></label>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:16px"><strong>Zasada wiarygodności</strong>Nie przypisuj sobie kompetencji, których nie masz. Lepiej napisać „uczę się montażu” niż udawać eksperta. Transparentność buduje zaufanie.</div>
+  </section>
+
+  <section class="page" id="page-talk">
+    <div class="eyebrow">KOMUNIKACJA I RELACJE</div><h1>Rozmowy można ćwiczyć.</h1><p class="muted">Wybierz scenkę. Zobacz, jak różne odpowiedzi wpływają na rozmowę. To trening, a nie ocena Twojego charakteru.</p>
+    <div class="grid two" style="margin-top:18px">
+      <div class="card"><div class="card-head"><div><h2 id="scenarioTitle">Poznajesz osobę z branży</h2><p id="scenarioContext">Jesteś na wydarzeniu i chcesz rozpocząć rozmowę.</p></div><span class="pill">Symulator</span></div>
+        <div class="filter-chips" id="scenarioTabs"><button class="chip active" data-scenario="network">Networking</button><button class="chip" data-scenario="job">Rozmowa o pracę</button><button class="chip" data-scenario="family">Rozmowa w rodzinie</button><button class="chip" data-scenario="boundary">Stawianie granic</button></div>
+        <h3 id="scenarioQuestion">Jak rozpoczniesz rozmowę?</h3><div class="scenario-options" id="scenarioChoices"></div><div id="scenarioFeedback" aria-live="polite"></div>
+      </div>
+      <div class="card"><h2>Trzy nawyki dobrej rozmowy</h2>
+        <div class="resource"><div class="res-icon">👂</div><div><b>Słuchaj, żeby zrozumieć</b><p>Nie układaj odpowiedzi, gdy druga osoba jeszcze mówi. Dopytaj: „Co było w tym dla Ciebie najważniejsze?”.</p></div></div>
+        <div class="resource"><div class="res-icon">❓</div><div><b>Zadawaj pytania otwarte</b><p>Zamiast „podobało Ci się?” spróbuj „co najbardziej Ci się podobało?”.</p></div></div>
+        <div class="resource"><div class="res-icon">🧭</div><div><b>Mów o swoich potrzebach</b><p>Używaj komunikatu „ja”: „Potrzebuję chwili, żeby to przemyśleć”.</p></div></div>
+        <div class="callout"><strong>Mała podpowiedź</strong>Dobra relacja nie wymaga, żeby wszyscy zawsze się zgadzali. Ważny jest szacunek i gotowość do rozmowy.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="page-quiz">
+    <div class="eyebrow">AUTOPoznanie</div><h1>Odkryj swoje preferencje.</h1><p class="muted">Krótki quiz refleksyjny pomaga nazwać to, co lubisz i jak działasz. Nie jest testem osobowości, diagnozą ani narzędziem rekrutacyjnym.</p>
+    <div class="grid two" style="margin-top:18px">
+      <div class="card" id="quizCard"><div class="card-head"><div><h2>Jak działasz na co dzień?</h2><p>Wybierz odpowiedź najbliższą Twoim preferencjom.</p></div><span class="pill" id="quizCounter">Pytanie 1/7</span></div>
+        <div class="progress"><span id="quizProgress" style="width:14%"></span></div><div style="margin-top:18px" class="quiz-question" id="quizQuestion">Kiedy dostajesz nowe zadanie…</div><div id="quizAnswers"></div><div class="actions" style="margin-top:15px"><button class="ghost-btn" id="quizBack" disabled>Wstecz</button><button class="soft-btn" id="quizRestart">Od początku</button></div>
+      </div>
+      <div class="card"><h2>Po co taki quiz?</h2><p class="muted">Nie po to, żeby przykleić Ci etykietę. To punkt wyjścia do refleksji:</p>
+        <div class="resource"><div class="res-icon">🔎</div><div><b>Rozpoznaj warunki, w których działasz najlepiej</b><p>Samodzielnie czy w grupie? Z planem czy przez eksperyment?</p></div></div>
+        <div class="resource"><div class="res-icon">🛠️</div><div><b>Przełóż wnioski na codzienność</b><p>Wybierz środowisko pracy, sposób nauki i formę odpoczynku, które Ci służą.</p></div></div>
+        <div class="resource"><div class="res-icon">🧠</div><div><b>Profesjonalne testy to inna kategoria</b><p>Standaryzowane testy psychologiczne mają zasady stosowania i interpretacji; wiele z nich mogą stosować wyłącznie uprawnieni specjaliści.</p></div></div>
+        <a href="https://www.gov.pl/web/sluzbacywilna/testy-psychologiczne" target="_blank" rel="noopener">Przeczytaj wyjaśnienie służby cywilnej ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="page-wellbeing">
+    <div class="eyebrow">DOBROSTAN I WSPARCIE</div><h1>Nie musisz wszystkiego dźwigać samodzielnie.</h1><p class="muted">Odpoczynek, rozmowa i profesjonalna pomoc są pełnoprawnymi krokami rozwoju. Wybierz to, czego teraz potrzebujesz.</p>
+    <div class="grid two" style="margin-top:18px">
+      <div class="card"><h2>Jak się dziś czujesz?</h2><p class="muted tiny">To szybki check-in, nie ocena ani diagnoza. Nie jest wysyłany ani zapisywany.</p>
+        <div class="mood-row" id="moodButtons"><button class="mood" data-mood="1" aria-label="Bardzo trudno">😞</button><button class="mood" data-mood="2" aria-label="Trudno">😕</button><button class="mood" data-mood="3" aria-label="Tak sobie">😐</button><button class="mood" data-mood="4" aria-label="Dobrze">🙂</button><button class="mood" data-mood="5" aria-label="Bardzo dobrze">😄</button></div>
+        <div id="moodFeedback" class="tiny muted" style="margin-top:12px">Możesz zaznaczyć samopoczucie bez tłumaczenia się.</div><div class="divider"></div>
+        <h3>Ćwiczenie uziemiające 5–4–3–2–1</h3><p class="muted tiny">Zatrzymaj się na chwilę i spokojnie skieruj uwagę na otoczenie.</p>
+        <div class="breath-step"><strong id="groundCount">5 rzeczy, które widzisz</strong><span class="muted tiny" id="groundHint">Rozejrzyj się i nazwij je po cichu.</span></div>
+        <div class="actions"><button class="primary-btn" id="groundNext">Dalej</button><button class="ghost-btn" id="groundReset">Od początku</button></div>
+      </div>
+      <div class="card"><div class="card-head"><div><h2>Potrzebujesz rozmowy?</h2><p>Sprawdzone ścieżki pomocy w Polsce.</p></div><span class="pill green">Źródła publiczne</span></div>
+        <div class="resource"><div class="res-icon">☎️</div><div><b>800 70 2222 — Centrum Wsparcia dla dorosłych</b><p>Bezpłatna, całodobowa pomoc dla osób w kryzysie psychicznym; dostępne są też inne formy kontaktu.</p><a href="https://centrumwsparcia.pl/" target="_blank" rel="noopener">Strona Centrum Wsparcia ↗</a></div></div>
+        <div class="resource"><div class="res-icon">🧒</div><div><b>116 111 — pomoc dla dzieci i młodzieży</b><p>Bezpłatny telefon zaufania; na stronie dostępny jest także czat i kontakt online.</p><a href="https://116111.pl/" target="_blank" rel="noopener">116111.pl ↗</a></div></div>
+        <div class="resource"><div class="res-icon">🏥</div><div><b>Centra Zdrowia Psychicznego</b><p>Informacje o bezpłatnej pomocy i punktach zgłoszeniowo-koordynacyjnych; w CZP dla dorosłych pomoc jest dostępna bez skierowania.</p><a href="https://pacjent.gov.pl/pomoc-psychiatryczna-i-leczenie-uzaleznien" target="_blank" rel="noopener">Informacje pacjent.gov.pl ↗</a></div></div>
+        <div class="resource"><div class="res-icon">🧭</div><div><b>Informacje Ministerstwa Zdrowia</b><p>Aktualne numery wsparcia i wskazówki, gdzie szukać pomocy.</p><a href="https://www.gov.pl/web/zdrowie/pomoc-psychologiczna" target="_blank" rel="noopener">Zobacz informacje MZ ↗</a></div></div>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:16px"><strong>W bezpośrednim zagrożeniu życia lub zdrowia dzwoń pod 112.</strong> Gra nie jest usługą medyczną, terapią ani interwencją kryzysową i nie monitoruje Twojego bezpieczeństwa. Gdy stan jest pilny, skontaktuj się ze służbami lub profesjonalną pomocą.</div>
+  </section>
+
+  <section class="page" id="page-learning">
+    <div class="eyebrow">NAUKA, KURSY I FINANSOWANIE</div><h1>Rozwijaj kompetencje bez przypadkowych obietnic.</h1><p class="muted">Poniższe miejsca prowadzą do oficjalnych platform i informacji. Bezpłatność lub dofinansowanie zależą od konkretnej usługi, naboru, statusu i regulaminu.</p>
+    <div class="grid two" style="margin-top:18px">
+      <div class="card"><div class="card-head"><div><h2>Darmowa nauka online</h2><p>Wybieraj temat, który przyda Ci się w praktyce.</p></div><span class="pill green">Bezpłatne kursy</span></div>
+        <div class="resource"><div class="res-icon">🏛️</div><div><b>Akademia PARP</b><p>Bezpłatne kursy online m.in. z kompetencji, marketingu, finansów, prawa i zarządzania. Dostęp dla osób chcących rozwijać umiejętności; kursy realizujesz we własnym tempie.</p><a href="https://akademia.parp.gov.pl/" target="_blank" rel="noopener">Przejdź do Akademii PARP ↗</a></div></div>
+        <div class="resource"><div class="res-icon">📚</div><div><b>Kursy online PARP</b><p>Przegląd aktualnej oferty i nowych tematów.</p><a href="https://www.parp.gov.pl/component/site/site/kursy-online" target="_blank" rel="noopener">Zobacz katalog kursów ↗</a></div></div>
+        <div class="resource"><div class="res-icon">🧑‍🏫</div><div><b>Umiejętności interpersonalne</b><p>W katalogu Akademii PARP wyszukaj kurs z komunikacji i współpracy.</p><a href="https://akademia.parp.gov.pl/" target="_blank" rel="noopener">Wyszukaj w Akademii ↗</a></div></div>
+      </div>
+      <div class="card"><div class="card-head"><div><h2>Szkolenia i dofinansowania</h2><p>Sprawdź, do jakiej ścieżki możesz się kwalifikować.</p></div><span class="pill yellow">Warunki zależą od naboru</span></div>
+        <div class="resource"><div class="res-icon">🏢</div><div><b>Powiatowy Urząd Pracy</b><p>Osoby bezrobotne i poszukujące pracy mogą sprawdzić m.in. finansowanie szkoleń, bon na kształcenie ustawiczne lub pożyczkę edukacyjną. O przyznaniu wsparcia decyduje urząd.</p><a href="https://www.gov.pl/web/rodzina/wsparcie-dla-osob-bezrobotnych28" target="_blank" rel="noopener">Informacje MRPiPS ↗</a></div></div>
+        <div class="resource"><div class="res-icon">🧾</div><div><b>Zielona Linia — podnoszenie kwalifikacji</b><p>Przystępne objaśnienia dostępnych form pomocy finansowanych z Funduszu Pracy.</p><a href="https://zielonalinia.gov.pl/podnoszenie-kwalifikacji-32133/" target="_blank" rel="noopener">Sprawdź możliwości ↗</a></div></div>
+        <div class="resource"><div class="res-icon">📈</div><div><b>Baza Usług Rozwojowych (BUR)</b><p>Wyszukiwarka usług szkoleniowych i doradczych. Dofinansowanie zależy od regionalnego operatora, grupy docelowej i naboru — sprawdź warunki przed zapisem.</p><a href="https://uslugirozwojowe.parp.gov.pl/" target="_blank" rel="noopener">Otwórz BUR ↗</a></div></div>
+      </div>
+    </div>
+    <div class="section-title"><div><h2>Jak sprawdzić dofinansowanie?</h2><p>Krótka lista przed wysłaniem wniosku.</p></div></div>
+    <div class="grid three">
+      <div class="tile"><div class="tile-icon">1️⃣</div><h3>Ustal swój status</h3><p>Sprawdź, czy jesteś osobą bezrobotną, poszukującą pracy, pracownikiem czy przedsiębiorcą.</p></div>
+      <div class="tile"><div class="tile-icon">2️⃣</div><h3>Znajdź operatora</h3><p>Sprawdź aktualny nabór w swoim województwie, powiecie lub w regionalnym operatorze BUR.</p></div>
+      <div class="tile"><div class="tile-icon">3️⃣</div><h3>Przeczytaj regulamin</h3><p>Zweryfikuj wkład własny, limity, terminy, listę usług i warunki rozliczenia.</p></div>
+    </div>
+    <div class="section-title"><div><h2>Materiały edukacyjne i publikacje</h2><p>Darmowe zasoby instytucji publicznych i organizacji.</p></div></div>
+    <div class="grid two">
+      <div class="card">
+        <div class="resource"><div class="res-icon">🎤</div><div><b>PARP — Wystąpienia publiczne</b><p>Bezpłatny kurs online o przygotowaniu prezentacji, komunikacji i radzeniu sobie z tremą. Na stronie PARP znajdziesz opis kursu i odnośnik do Akademii.</p><a href="https://popw.parp.gov.pl/component/knowledge/player/1187" target="_blank" rel="noopener">Zobacz materiał PARP ↗</a></div></div>
+        <div class="resource"><div class="res-icon">📖</div><div><b>Państwowa Inspekcja Pracy — zdrowie psychiczne w pracy</b><p>Bezpłatna publikacja o prewencji zagrożeń psychospołecznych, stresie, wypaleniu, mobbingu, dyskryminacji i budowaniu bezpiecznego środowiska pracy.</p><a href="https://katowice.pip.gov.pl/aktualnosci/zdrowie-psychiczne-w-pracy---pobierz-bezplatna-publikacje-panstwowej-inspekcji-pracy" target="_blank" rel="noopener">Pobierz publikację PIP ↗</a></div></div>
+      </div>
+      <div class="card">
+        <div class="resource"><div class="res-icon">🧠</div><div><b>NFZ — bezpłatny magazyn „Ze Zdrowiem” nr 5</b><p>Publikacja o zdrowiu psychicznym dzieci i młodzieży, dostępnych formach pomocy i profilaktyce; szczególnie przydatna dla młodych osób, rodziców i opiekunów.</p><a href="https://pacjent.gov.pl/zadbaj-o-swoje-zdrowie-psychiczne" target="_blank" rel="noopener">Otwórz artykuł i pobierz magazyn ↗</a></div></div>
+        <div class="resource"><div class="res-icon">🏫</div><div><b>Ośrodek Rozwoju Edukacji — materiały „Bezpieczna szkoła”</b><p>Materiały o emocjach, zdrowiu psychicznym, reagowaniu na kryzys i profilaktyce przemocy — dla środowiska edukacyjnego, młodzieży i osób wspierających.</p><a href="https://ore.edu.pl/2026/10/bezpieczna-szkola-publikacje-i-materialy-w-zakresie-profilaktyki-przemocy-i-przestepczosci-wsparcia-ucznia-w-kryzysie-ksztaltowania-emocji-postaw-i-wartosci/" target="_blank" rel="noopener">Zobacz zasoby ORE ↗</a></div></div>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:16px"><strong>Nie podajemy kwot ani terminów naborów jako stałych.</strong> Zmieniają się w zależności od urzędu, operatora i dostępnego budżetu. Zawsze potwierdź warunki bezpośrednio u instytucji.</div>
+  </section>
+
+  <section class="page" id="page-community">
+    <div class="eyebrow">SPOŁECZNOŚCI I KONTAKTY</div><h1>Nie rozwijaj się w pojedynkę.</h1><p class="muted">Wyszukaj organizacje, grupy i miejsca, w których możesz znaleźć ludzi o podobnych doświadczeniach. Gra nie prowadzi własnego forum ani nie weryfikuje postów użytkowników — przekierowuje do zewnętrznych katalogów i serwisów.</p>
+    <div class="card" style="margin-top:18px"><h2>Znajdź grupę lub organizację</h2><p class="muted tiny">Wybierz temat i wpisz miejscowość lub słowo kluczowe. Otworzymy wyszukiwanie w odpowiednim katalogu.</p>
+      <div class="field"><label for="communityTopic">Obszar wsparcia / zainteresowania</label><select id="communityTopic"><option value="grupa wsparcia zdrowie psychiczne">Zdrowie psychiczne i grupy wsparcia</option><option value="aktywizacja zawodowa bezrobocie doradztwo zawodowe">Bezrobocie i aktywizacja zawodowa</option><option value="rozwój osobisty mentoring networking">Rozwój, mentoring i networking</option><option value="wsparcie rodziny rodzice opiekunowie">Rodzina i opiekunowie</option><option value="wsparcie młodzieży młodzi dorośli">Młodzież i młodzi dorośli</option><option value="seniorzy kluby seniora wsparcie">Seniorzy</option><option value="wolontariat organizacje lokalne">Wolontariat i działania lokalne</option><option value="fora dyskusyjne społeczności tematyczne">Fora dyskusyjne i społeczności tematyczne</option></select></div>
+      <div class="field"><label for="communityPlace">Miejscowość lub region (opcjonalnie)</label><input id="communityPlace" placeholder="np. Kielce, świętokrzyskie, online"></div>
+      <div class="actions"><button class="primary-btn" id="searchNGo">Szukaj w spisie NGO ↗</button><button class="ghost-btn" id="searchGoogle">Szukaj szerzej w internecie ↗</button></div>
+    </div>
+    <div class="grid two" style="margin-top:16px">
+      <div class="card"><h2>Sprawdzone katalogi i punkty pomocy</h2>
+        <div class="resource"><div class="res-icon">🏘️</div><div><b>Spis organizacji ngo.pl</b><p>Ogólnopolska wyszukiwarka fundacji, stowarzyszeń, instytucji i inicjatyw. Można filtrować m.in. lokalizację, obszar działania i odbiorców.</p><a href="https://spis.ngo.pl/" target="_blank" rel="noopener">Przeszukaj bazę NGO ↗</a></div></div>
+        <div class="resource"><div class="res-icon">🏥</div><div><b>Organizacje pacjentów — NFZ</b><p>Lista organizacji współpracujących z NFZ; sprawdź, czy dana organizacja oferuje grupy wsparcia, edukację lub pomoc bliskim.</p><a href="https://www.nfz.gov.pl/dla-pacjenta/skorzystaj-z-pomocy-organizacji-pacjentow/organizacje-pacjentow/" target="_blank" rel="noopener">Zobacz listę NFZ ↗</a></div></div>
+        <div class="resource"><div class="res-icon">🗨️</div><div><b>Platforma 116 SOS</b><p>Wsparcie emocjonalne dla osób dorosłych przeżywających kryzys — sprawdź dostępne formy kontaktu.</p><a href="https://116sos.pl/" target="_blank" rel="noopener">Przejdź do 116 SOS ↗</a></div></div>
+      </div>
+      <div class="card"><h2>Bezpieczne korzystanie z grup</h2>
+        <div class="resource"><div class="res-icon">🔒</div><div><b>Chroń prywatność</b><p>Nie publikuj numeru PESEL, adresu, danych logowania, dokumentacji medycznej ani danych dzieci.</p></div></div>
+        <div class="resource"><div class="res-icon">✅</div><div><b>Sprawdź organizatora</b><p>Poszukaj danych organizacji, regulaminu, informacji o moderatorach i zasadach poufności.</p></div></div>
+        <div class="resource"><div class="res-icon">🚩</div><div><b>Uważaj na obietnice</b><p>Unikaj osób obiecujących gwarantowane leczenie, pracę, szybkie zyski lub wymagających opłaty za „pewną” pomoc.</p></div></div>
+        <div class="resource"><div class="res-icon">🧑‍⚕️</div><div><b>Grupa nie zastępuje specjalisty</b><p>Wsparcie rówieśnicze może być cenne, ale diagnozę i terapię powierzaj osobom z odpowiednimi kwalifikacjami.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer"><span>Rozwój na Luzie · demo · źródła sprawdzono 10.12.2026 · postęp zapisuje się lokalnie <button id="resetProgress" class="soft-btn" style="margin-left:8px;padding:5px 8px;font-size:10px">Wyczyść postęp</button></span><span>Autor: <a class="author" href="https://linktr.ee/kitadamian" target="_blank" rel="noopener">Damian Kita ↗</a></span></footer>
+</main>
+</div>
+<nav class="mobile-nav" aria-label="Nawigacja mobilna">
+  <button class="active" data-page="home"><span>⌂</span>Start</button><button data-page="journey"><span>🧭</span>Misje</button><button data-page="talk"><span>💬</span>Rozmowy</button><button data-page="wellbeing"><span>🌿</span>Wsparcie</button><button data-page="learning"><span>🎓</span>Kursy</button>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(()=>{
+  const $=(s,root=document)=>root.querySelector(s), $$=(s,root=document)=>[...root.querySelectorAll(s)];
+  const today=()=>new Date().toLocaleDateString('sv-SE');
+  const defaultState={xp:0,doneTasks:[],taskDate:today(),streak:0,lastActive:'',completedMissions:[],completedScenarios:[],dark:false,music:false,sound:true,intent:''};
+  let state;try{state={...defaultState,...JSON.parse(localStorage.getItem('rozwojNaLuzie')||'{}')}}catch(e){state={...defaultState}}
+  if(state.taskDate!==today()){state.doneTasks=[];state.taskDate=today()}
+  if(state.music){state.music=false;}
+  const save=()=>{try{localStorage.setItem('rozwojNaLuzie',JSON.stringify(state))}catch(e){toast('Pamięć przeglądarki jest niedostępna — postęp może nie zostać zapisany.')}};
+  let toastTimer;function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2500)}
+  function award(n,msg){state.xp+=n;save();renderStats();toast(`+${n} XP · ${msg}`);soundEffect(660)}
+  function renderStats(){const level=Math.floor(state.xp/100)+1,within=state.xp%100;$('#xpValue').textContent=state.xp;$('#levelValue').textContent=level;$('#streakValue').textContent=state.streak;$('#levelProgress').style.width=within+'%';$('#levelCaption').textContent=`Poziom ${level} · ${within}/100 XP do kolejnego poziomu`;$('#dailyBadge').textContent=`${state.doneTasks.length}/3 ukończone`;}
+  const tasks=[['Zrób krótką przerwę bez ekranu','2–5 minut odpoczynku też się liczy.',10],['Wyślij jedną życzliwą wiadomość','Kontakt nie musi być długi ani idealny.',15],['Zapisz jedną rzecz, którą dziś zrobiłeś/aś','Doceniaj wysiłek, nie tylko wynik.',10]];
+  function renderTasks(){const host=$('#dailyTasks');host.innerHTML='';tasks.forEach((t,i)=>{const done=state.doneTasks.includes(i);const row=document.createElement('div');row.className='quest'+(done?' done':'');row.innerHTML=`<button class="quest-check" aria-label="${done?'Ukończono':'Oznacz jako wykonane'}">✓</button><div class="quest-text"><div class="quest-title">${t[0]}</div><div class="quest-sub">${t[1]}</div></div><span class="quest-xp">+${t[2]} XP</span>`;row.querySelector('button').addEventListener('click',()=>{if(state.doneTasks.includes(i))return;state.doneTasks.push(i);if(state.lastActive!==today()){const yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);const y=yesterday.toLocaleDateString('sv-SE');state.streak=state.lastActive===y?state.streak+1:1;state.lastActive=today()}state.xp+=t[2];save();renderTasks();renderStats();toast(`Świetnie! +${t[2]} XP`);soundEffect(620)});host.append(row)});}
+  // Navigation
+  function go(page){$$('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));$$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));window.scrollTo({top:0,behavior:'smooth'});}
+  $$('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));$$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+  // Theme and audio controls
+  document.documentElement.dataset.theme=state.dark?'dark':'light';$('#themeBtn').textContent=state.dark?'☀':'☾';$('#themeBtn').addEventListener('click',()=>{state.dark=!state.dark;document.documentElement.dataset.theme=state.dark?'dark':'light';$('#themeBtn').textContent=state.dark?'☀':'☾';save()});
+  let audioCtx=null,musicNodes=[],musicTimer=null;function getAudio(){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;if(!audioCtx)audioCtx=new C();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx}
+  function soundEffect(freq=520){if(!state.sound)return;const c=getAudio();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(freq,c.currentTime);o.frequency.exponentialRampToValueAtTime(freq*1.35,c.currentTime+.12);g.gain.setValueAtTime(.0001,c.currentTime);g.gain.exponentialRampToValueAtTime(.07,c.currentTime+.015);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.22);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.23)}
+  function startMusic(){const c=getAudio();if(!c)return;stopMusic();[130.81,196,261.63].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain(),filter=c.createBiquadFilter();o.type=i===1?'triangle':'sine';o.frequency.value=f;filter.type='lowpass';filter.frequency.value=550;g.gain.value=.006/(i+1);o.connect(filter);filter.connect(g);g.connect(c.destination);o.start();musicNodes.push({o,g})});const notes=[261.63,329.63,392,329.63,293.66,349.23,440,349.23];let step=0;const pluck=()=>{const o=c.createOscillator(),g=c.createGain();const node={o,g};o.type='sine';o.frequency.value=notes[step%notes.length];g.gain.setValueAtTime(.0001,c.currentTime);g.gain.exponentialRampToValueAtTime(.018,c.currentTime+.025);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.48);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.5);musicNodes.push(node);o.onended=()=>{musicNodes=musicNodes.filter(x=>x!==node)};step++};pluck();musicTimer=setInterval(pluck,620)}
+  function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null}musicNodes.forEach(n=>{try{n.o.stop()}catch(e){}});musicNodes=[]}
+  function updateAudioButtons(){$('#musicBtn').textContent=state.music?'♫̸':'♫';$('#musicBtn').title=state.music?'Wyłącz muzykę':'Włącz muzykę w tle';$('#soundBtn').textContent=state.sound?'🔔':'🔕';$('#soundBtn').title=state.sound?'Wyłącz efekty':'Włącz efekty dźwiękowe'}
+  $('#musicBtn').addEventListener('click',()=>{state.music=!state.music;if(state.music)startMusic();else stopMusic();save();updateAudioButtons();toast(state.music?'Muzyka w tle włączona':'Muzyka wyłączona')});$('#soundBtn').addEventListener('click',()=>{state.sound=!state.sound;save();updateAudioButtons();if(state.sound)soundEffect(560);toast(state.sound?'Efekty dźwiękowe włączone':'Efekty dźwiękowe wyłączone')});updateAudioButtons();
+  // Intent
+  $('#intentInput').value=state.intent||'';$('#saveIntent').addEventListener('click',()=>{state.intent=$('#intentInput').value.trim();save();$('#intentStatus').textContent=state.intent?'Zapisano na tym urządzeniu. Wróć do tego zamiaru, gdy będziesz gotowy/a.':'Wpisz swój mały krok.';});
+  // Brand profile generator
+  let pitch='';$('#makePitch').addEventListener('click',()=>{const who=$('#whoInput').value.trim(),strength=$('#strengthInput').value.trim(),proof=$('#proofInput').value.trim(),goal=$('#goalInput').value.trim(),tone=$('#toneInput').value;if(!who||!strength||!goal){toast('Uzupełnij zajęcie, mocną stronę i cel.');return}const intro=tone==='profesjonalny'?'Jestem osobą, która rozwija się w obszarze':tone==='kreatywny'?'Działam na styku pomysłów i praktyki —':'Na co dzień zajmuję się / rozwijam się w obszarze';pitch=`${intro} ${who}. Moją mocną stroną jest ${strength}.${proof?' Przykładem mojego doświadczenia jest: '+proof+'.':''} Obecnie szukam: ${goal}. Chętnie porozmawiam o tym, jak mogę wnieść wartość do wspólnego projektu.`;$('#pitchResult').textContent=pitch;award(10,'stworzono szkic autoprezentacji')});$('#copyPitch').addEventListener('click',async()=>{if(!pitch){toast('Najpierw utwórz tekst.');return}try{await navigator.clipboard.writeText(pitch);toast('Skopiowano tekst.')}catch(e){toast('Zaznacz i skopiuj tekst ręcznie.')}});$('#clearPitch').addEventListener('click',()=>{$('#pitchResult').textContent='Tutaj pojawi się propozycja krótkiej autoprezentacji po wypełnieniu pól.';pitch=''});
+  // Missions
+  const missions={energy:{title:'Odzyskaj trochę energii',body:'Wybierz działanie, które nie wymaga dużego wysiłku.',choices:['Wypiję wodę i zrobię 3 minuty przerwy.','Zapiszę jedną rzecz, którą mogę odłożyć.','Poproszę kogoś o pomoc w konkretnym zadaniu.'],feedback:'Dobry początek. Odpoczynek i proszenie o wsparcie są działaniami, a nie porażką.'},contact:{title:'Odezwij się do kogoś',body:'Wybierz prosty, nienachalny początek kontaktu.',choices:['Cześć! Przypomniała mi się nasza rozmowa. Co u Ciebie?','Dzień dobry, zainteresował mnie Pani/Pana projekt. Czy mogę zadać jedno pytanie?','Hej, mam chwilę i pomyślałem/am, że zapytam, jak Ci mija tydzień.'],feedback:'Krótka i konkretna wiadomość obniża próg rozpoczęcia kontaktu. Daj drugiej osobie przestrzeń na odpowiedź.'},goal:{title:'Rozbij cel na kroki',body:'Duży cel: „chcę zmienić pracę / rozwinąć kompetencje”. Jaki jest pierwszy krok?',choices:['Zapiszę jedną kompetencję, której potrzebuję.','Sprawdzę jeden kurs i warunki udziału.','Zarezerwuję 15 minut na aktualizację CV lub portfolio.'],feedback:'Mały krok zmniejsza niejasność. Ustal, kiedy go wykonasz, ale zostaw sobie margines na życie.'}};
+  $$('#missionList [data-mission]').forEach(btn=>btn.addEventListener('click',()=>{const id=btn.dataset.mission,m=missions[id],host=$('#missionFeedback');host.innerHTML=`<div class="feedback"><b>${m.title}</b><p>${m.body}</p><div class="scenario-options">${m.choices.map((c,i)=>`<button class="choice" data-mchoice="${i}"><span class="letter">${i+1}</span><span>${c}</span></button>`).join('')}</div><div id="mresult"></div></div>`;$$('[data-mchoice]',host).forEach(b=>b.addEventListener('click',()=>{const result=$('#mresult');result.textContent=m.feedback;if(!state.completedMissions.includes(id)){state.completedMissions.push(id);award(20,'ukończono misję')}$$('[data-mchoice]',host).forEach(x=>x.disabled=true)}))}));
+  // Conversation scenarios
+  const scenarios={network:{title:'Poznajesz osobę z branży',context:'Jesteś na wydarzeniu i chcesz rozpocząć rozmowę.',question:'Jak rozpoczniesz rozmowę?',choices:[['Zamiast pytać o pracę od razu, zapytam: „Co przywiodło Cię na to wydarzenie?”',5,'Dobre otwarcie: jest neutralne, daje drugiej osobie przestrzeń i nie sprowadza relacji wyłącznie do korzyści.'],['Powiem: „Szukam pracy. Możesz mnie gdzieś polecić?”',2,'To może być zbyt duży skrót na sam początek. Najpierw zbuduj kontekst i zainteresuj się rozmówcą.'],['Przedstawię się krótko i opowiem, czym aktualnie się zajmuję.',4,'To dobry sposób, szczególnie gdy dodasz pytanie, które zaprosi drugą osobę do rozmowy.']]},job:{title:'Rozmowa rekrutacyjna',context:'Rekruter pyta o obszar, który chcesz jeszcze rozwinąć.',question:'Co odpowiesz?',choices:[['„Nie mam żadnych słabych stron”.',1,'Unikanie odpowiedzi może obniżyć wiarygodność. Lepiej nazwać konkretny obszar rozwoju.'],['„Chcę rozwinąć X. Ćwiczę to przez Y i widzę już Z postęp”.',5,'Świetnie: konkret, działanie i refleksja pokazują odpowiedzialność za rozwój.'],['„Nie wiem, pewnie wszystko”.',2,'To szczere, ale zbyt ogólne. Przygotuj jeden przykład sytuacji, w której czegoś się uczysz.']]},family:{title:'Rozmowa w rodzinie',context:'Bliska osoba nie zgadza się z Twoją decyzją.',question:'Jak spróbujesz utrzymać dialog?',choices:[['„Nie musisz się ze mną zgadzać, ale chcę, żebyś wysłuchał/a, dlaczego to dla mnie ważne”.',5,'To szanuje różnicę zdań i jednocześnie jasno komunikuje Twoją potrzebę.'],['„Zawsze mnie krytykujesz, więc nie ma o czym rozmawiać”.',1,'To może eskalować konflikt. Spróbuj opisać konkretne zachowanie i jego wpływ na Ciebie.'],['Zamilknę i będę udawać, że problemu nie ma.',2,'Czasem przerwa jest potrzebna, ale warto wrócić do tematu, gdy emocje opadną.']]},boundary:{title:'Stawianie granic',context:'Ktoś prosi Cię o kolejne zadanie, choć masz już za dużo obowiązków.',question:'Jak odpowiesz?',choices:[['„Jasne, zrobię wszystko”, mimo że wiem, że nie dam rady.',1,'Zgoda wbrew własnym możliwościom może zwiększyć przeciążenie.'],['„Nie dam rady wziąć tego teraz. Mogę wrócić do tematu jutro albo pomóc ustalić priorytet”.',5,'To jasna granica połączona z realną propozycją dalszego działania.'],['„To nie mój problem”.',2,'Granica nie musi oznaczać ataku. Możesz odmówić spokojnie i konkretnie.']]}};
+  let currentScenario='network';function renderScenario(){const s=scenarios[currentScenario];$('#scenarioTitle').textContent=s.title;$('#scenarioContext').textContent=s.context;$('#scenarioQuestion').textContent=s.question;$('#scenarioFeedback').innerHTML='';$('#scenarioChoices').innerHTML=s.choices.map((c,i)=>`<button class="choice" data-answer="${i}"><span class="letter">${String.fromCharCode(65+i)}</span><span>${c[0]}</span></button>`).join('');$$('#scenarioTabs .chip').forEach(b=>b.classList.toggle('active',b.dataset.scenario===currentScenario));$$('[data-answer]').forEach(b=>b.addEventListener('click',()=>{const c=s.choices[+b.dataset.answer],host=$('#scenarioFeedback');host.innerHTML=`<div class="feedback"><b>Informacja zwrotna · ${c[1]}/5</b><p>${c[2]}</p></div>`;$$('[data-answer]').forEach(x=>x.disabled=true);if(!state.completedScenarios.includes(currentScenario)){state.completedScenarios.push(currentScenario);award(15,'przećwiczono rozmowę')} }));}
+  $$('#scenarioTabs .chip').forEach(b=>b.addEventListener('click',()=>{currentScenario=b.dataset.scenario;renderScenario()}));renderScenario();
+  // Reflective quiz, no clinical interpretation
+  const quiz=[['Kiedy dostajesz nowe zadanie…',['Najpierw rozpisuję plan i kolejne etapy.','Zaczynam od małego eksperymentu.','Wolę porozmawiać z kimś i zebrać perspektywy.','Najpierw sprawdzam, jaki jest cel i dla kogo to robię.']],['Najbardziej satysfakcjonuje Cię…',['Doprowadzenie sprawy do końca.','Wymyślenie nowego sposobu działania.','Pomoc komuś i dobra współpraca.','Rozwiązanie trudnego problemu.']],['W zespole często…',['Porządkuję zadania i terminy.','Podrzucam pomysły i łączę kropki.','Dbam o atmosferę i komunikację.','Analizuję ryzyka i jakość.']],['Gdy uczysz się czegoś nowego…',['Wolę instrukcję krok po kroku.','Najlepiej uczę się przez próby.','Pomaga mi rozmowa i wspólna nauka.','Potrzebuję zrozumieć zasady i sens.']],['W trudnej sytuacji najpierw…',['Układam plan i priorytety.','Szukam innego podejścia.','Rozmawiam z kimś zaufanym.','Zbieram fakty i analizuję opcje.']],['Najbardziej odpowiada Ci środowisko…',['Przewidywalne, z jasnymi oczekiwaniami.','Dynamiczne, z przestrzenią na inicjatywę.','Wspierające i współpracujące.','Merytoryczne, z miejscem na koncentrację.']],['Chcesz rozwijać przede wszystkim…',['Organizację i konsekwencję.','Kreatywność i elastyczność.','Komunikację i relacje.','Analizę i rozwiązywanie problemów.']]];
+  let qIndex=0,answers=[];function renderQuiz(){if(qIndex>=quiz.length){showQuizResult();return}const q=quiz[qIndex];$('#quizCounter').textContent=`Pytanie ${qIndex+1}/${quiz.length}`;$('#quizProgress').style.width=((qIndex+1)/quiz.length*100)+'%';$('#quizQuestion').textContent=q[0];$('#quizAnswers').innerHTML=q[1].map((a,i)=>`<button class="quiz-answer" data-qanswer="${i}">${a}</button>`).join('');$('#quizBack').disabled=qIndex===0;$$('[data-qanswer]').forEach(b=>b.addEventListener('click',()=>{answers[qIndex]=+b.dataset.qanswer;qIndex++;renderQuiz()}));}
+  function showQuizResult(){const names=['Organizator / planista','Odkrywca / inicjator','Partner / łącznik','Analityk / rozwiązywacz'];const desc=['Lubisz jasne kroki, strukturę i domykanie zadań. Możesz rozwijać planowanie, koordynację i zarządzanie projektami.','Lubisz próbować nowych rozwiązań i działać kreatywnie. Możesz rozwijać inicjatywę, adaptację i tworzenie pomysłów.','Ważne są dla Ciebie relacje, współpraca i wspieranie innych. Możesz rozwijać komunikację, facylitację i mentoring.','Cenisz logikę, fakty i rozumienie mechanizmów. Możesz rozwijać analizę, badanie i rozwiązywanie problemów.'];const counts=[0,0,0,0];answers.forEach(a=>counts[a]++);const max=Math.max(...counts),top=counts.map((v,i)=>v===max?i:-1).filter(i=>i>=0);$('#quizCard').innerHTML=`<div class="eyebrow">TWÓJ WYNIK REFLEKSJI</div><h2>Twoje preferencje są wskazówką, nie etykietą.</h2><p class="muted tiny">Na podstawie wybranych odpowiedzi najczęściej pojawiały się style:</p>${top.map(i=>`<div class="feedback" style="margin:10px 0"><b>${names[i]}</b><p>${desc[i]}</p></div>`).join('')}<p class="muted tiny">Możesz mieć kilka stylów jednocześnie. Wynik nie jest naukowym pomiarem osobowości ani diagnozą.</p><button class="primary-btn" id="quizAgain">Powtórz quiz</button>`;$('#quizAgain').addEventListener('click',()=>{window.location.reload()});}
+  const quizOriginal=$('#quizCard').innerHTML;$('#quizBack').addEventListener('click',()=>{if(qIndex>0){qIndex--;renderQuiz()}});$('#quizRestart').addEventListener('click',()=>{qIndex=0;answers=[];renderQuiz()});renderQuiz();
+  // Wellbeing mood + grounding exercise
+  $$('#moodButtons .mood').forEach(b=>b.addEventListener('click',()=>{const mood=+b.dataset.mood;$$('#moodButtons .mood').forEach(x=>x.classList.toggle('selected',x===b));const msgs=['Dziękuję, że to zauważasz. Gdy jest bardzo trudno, spróbuj odezwać się do zaufanej osoby lub skorzystać z profesjonalnej pomocy.','To może być trudny dzień. Wybierz jedną małą rzecz, która da Ci odrobinę ulgi.','Nie musisz mieć jednoznacznego nastroju. Możesz po prostu zauważyć, co się dzieje.','Miło, że jest dziś trochę lepiej. Zauważ, co mogło Ci w tym pomóc.','Ciesz się tą chwilą — możesz zapamiętać, co dziś Ci służy.'];$('#moodFeedback').textContent=msgs[mood-1]}));
+  const ground=[['5 rzeczy, które widzisz','Rozejrzyj się i nazwij je po cichu.'],['4 rzeczy, które czujesz dotykiem','Zauważ kontakt stóp z podłożem lub ubrania ze skórą.'],['3 dźwięki, które słyszysz','Posłuchaj uważnie, także odgłosów w tle.'],['2 zapachy, które rozpoznajesz','Jeśli nie czujesz zapachu, zauważ dwa spokojne oddechy.'],['1 rzecz, za którą możesz sobie podziękować','To może być nawet to, że zatrzymałeś/aś się na chwilę.']];let g=0;function renderGround(){$('#groundCount').textContent=ground[g][0];$('#groundHint').textContent=ground[g][1];$('#groundNext').textContent=g===4?'Zakończ':'Dalej'}$('#groundNext').addEventListener('click',()=>{if(g<4){g++;renderGround()}else{g=0;renderGround();toast('Dobra robota. Daj sobie chwilę.')}});$('#groundReset').addEventListener('click',()=>{g=0;renderGround()});
+  // Community searching
+  function searchUrl(base,q){return base+encodeURIComponent(q)}
+  function communityQuery(){return ($('#communityTopic').value+' '+$('#communityPlace').value).trim()}
+  $('#searchNGo').addEventListener('click',()=>{const q=communityQuery();window.open(searchUrl('https://www.google.com/search?q=site%3Aspis.ngo.pl+',q),'_blank','noopener');});
+  $('#searchGoogle').addEventListener('click',()=>{const q=communityQuery();window.open(searchUrl('https://www.google.com/search?q=',q),'_blank','noopener')});
+  // Clear locally stored progress
+  $('#resetProgress').addEventListener('click',()=>{if(!window.confirm('Wyczyścić zapisane punkty, misje i zamiar na tym urządzeniu?'))return;localStorage.removeItem('rozwojNaLuzie');window.location.reload()});
+  // Current date label
+  $('#todayLabel').textContent=new Intl.DateTimeFormat('pl-PL',{weekday:'long',day:'numeric',month:'long'}).format(new Date()).toUpperCase();
+  renderTasks();renderStats();
+})();
+</script>
+</body>
+</html>
